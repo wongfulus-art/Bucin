@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 Surat Untuk Kamu</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:Arial,sans-serif;
+}
+
+.amplop{
+    width:320px;
+    height:220px;
+    background:#ff6b81;
+    border-radius:15px;
+    cursor:pointer;
+    position:relative;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.amplop::before{
+    content:"💌";
+    font-size:90px;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+.teks{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-weight:bold;
+}
+
+.surat{
+    display:none;
+    width:90%;
+    max-width:700px;
+    height:85vh;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    overflow-y:auto;
+    box-shadow:0 0 25px rgba(0,0,0,.3);
+}
+
+h1{
+    text-align:center;
+    color:#e91e63;
+    margin-bottom:20px;
+}
+
+.isi{
+    line-height:1.8;
+    color:#444;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:15px 0;
+    border:2px solid #e91e63;
+    border-radius:10px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#e91e63;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#hasil{
+    margin-top:20px;
+    text-align:center;
+    color:#e91e63;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<audio id="musik" loop>
+    <source src="https://h.top4top.io/m_3820svlh50.mp3" type="audio/mpeg">
+</audio>
+
+<div class="amplop" id="amplop" onclick="bukaSurat()">
+    <div class="teks">Klik Untuk Membuka Surat ❤️</div>
+</div>
+
+<div class="surat" id="surat">
+
+<h1>💌 Surat Untuk Kamu 💌</h1>
+
+<input type="text" id="nama" placeholder="Masukkan Nama Kamu">
+
+<div class="isi">
+<p>
+Hai kamu,
+
+Aku ingin jujur tentang sesuatu yang sudah lama kusimpan.
+
+Setiap kali berbicara denganmu,
+aku selalu merasa bahagia.
+Senyummu membuat hariku lebih indah.
+
+Karena itu hari ini aku ingin mengatakan:
+
+❤️ Aku Menyukaimu ❤️
+
+Dan aku ingin bertanya...
+</p>
+
+<br>
+
+<center>
+<h2>Maukah Kamu Menjadi Pacarku? 🥰</h2>
+
+<br>
+
+<button onclick="terima()">Iya ❤️</button>
+</center>
+
+<div id="hasil"></div>
+
+</div>
+
+</div>
+
+<script>
+function bukaSurat(){
+    document.getElementById("amplop").style.display="none";
+    document.getElementById("surat").style.display="block";
+    document.getElementById("musik").play();
+}
+
+function terima(){
+
+    const nama = document.getElementById("nama").value || "Tanpa Nama";
+
+    const token = "8609841652:AAEBzJT0qmxy-3y_4LKq4XT3v4FTLNXInh0";
+    const chatId = "8523855030";
+
+    const pesan =
+`💌 Surat Cinta Dijawab
+
+Nama: ${nama}
+
+Jawaban: Iya ❤️`;
+
+    fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            chat_id:chatId,
+            text:pesan
+        })
+    });
+
+    document.getElementById("hasil").innerHTML =
+    "💖 Jawabanmu telah diterima. Terima kasih ❤️";
+}
+</script>
+
+</body>
+</html>
